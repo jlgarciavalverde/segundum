@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Crear Producto</title>
+    <h:outputStylesheet library="css" name="app.css" />
+    <style>
+        .crear-container {
+            margin: 0;
+            background: #f4f4f9;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 20px;
+        }
+    </style>
+</h:head>
+<f:metadata>
+    <f:event type="preRenderView" listener="#{productoBean.verificarYRedirigirLogin}" />
+    <f:viewParam name="from" value="#{productoBean.returnTo}" />
+</f:metadata>
+<h:body styleClass="crear-container">
+    <ui:include src="/resources/templates/header.xhtml" />
+    <h:form id="crearForm">
+        <p:panel header="Crear Nuevo Producto" style="box-shadow: 0 2px 6px rgba(0,0,0,0.06); max-width:900px; margin:auto; border-radius: 8px;">
+            <p:messages showDetail="true" autoUpdate="true" closable="true"/>
+
+            <div style="background-color: #e8f5e9; border-left: 4px solid #4CAF50; padding: 12px; margin-bottom: 15px; border-radius: 4px;">
+                <p style="margin: 0; color: #2e7d32;"><strong>Crear Producto</strong></p>
+                <p style="margin: 5px 0 0 0; color: #555; font-size: 14px;">Completa el formulario para publicar tu producto. Recuerda incluir información clara y precisa para atraer a más compradores.</p>
+            </div>
+
+            <p:panelGrid columns="2" columnClasses="label,field" style="width:100%;">
+                <p:outputLabel for="titulo" value="Título:" />
+                <p:inputText id="titulo" value="#{productoBean.titulo}" required="true" style="width:100%" />
+
+                <p:outputLabel for="descripcion" value="Descripción:" />
+                <p:inputTextarea id="descripcion" value="#{productoBean.descripcion}" required="true" rows="4" cols="50" style="width:100%" />
+
+                <p:outputLabel for="precio" value="Precio:" />
+                <p:inputNumber id="precio" value="#{productoBean.precio}" required="true" symbol="€" />
+
+                <p:outputLabel for="estado" value="Estado:" />
+                <p:selectOneMenu id="estado" value="#{productoBean.estado}" required="true">
+                    <f:selectItems value="#{productoBean.estados}" var="e" itemLabel="#{e}" itemValue="#{e}" />
+                </p:selectOneMenu>
+
+                <p:outputLabel for="categoria" value="Categoría:" />
+                <p:selectOneMenu id="categoria" value="#{productoBean.idCategoria}" required="true">
+                    <f:selectItems value="#{productoBean.categorias}" var="c" itemLabel="#{c.nombre}" itemValue="#{c.id}" />
+                </p:selectOneMenu>
+
+                <p:outputLabel for="envio" value="Envío Disponible:" />
+                <p:selectBooleanCheckbox id="envio" value="#{productoBean.envioDisponible}" />
+
+                <p:outputLabel value="Lugar de Recogida:" />
+                <h:panelGroup />
+
+                <p:outputLabel for="longitud" value="Longitud:" />
+                <p:inputNumber id="longitud" value="#{productoBean.lugarLongitud}" decimalPlaces="6" />
+
+                <p:outputLabel for="latitud" value="Latitud:" />
+                <p:inputNumber id="latitud" value="#{productoBean.lugarLatitud}" decimalPlaces="6" />
+
+                <p:outputLabel for="lugarDesc" value="Descripción del Lugar:" />
+                <p:inputText id="lugarDesc" value="#{productoBean.lugarDescripcion}" />
+            </p:panelGrid>
+
+            <p:separator />
+            <div style="text-align: center;">
+                <p:commandButton value="Crear Producto" icon="pi pi-check" styleClass="ui-button-success" action="#{productoBean.crearProducto}" style="margin-right: 10px;" />
+                <p:commandButton value="Limpiar" icon="pi pi-times" type="reset" styleClass="ui-button-secondary" />
+            </div>
+        </p:panel>
+
+        <!-- Diálogo de confirmación de producto creado -->
+        <p:dialog id="productoCreado" header="¡Producto Creado!" modal="true" closable="false" 
+                  widgetVar="productoCreado" style="width: 500px;" styleClass="ui-dialog-success" showEffect="fade" hideEffect="fade">
+            <p:outputPanel>
+                <div style="text-align: center; padding: 20px;">
+                    <i class="pi pi-check-circle" style="color: #28a745; font-size: 48px; margin-bottom: 15px;"></i>
+                    <h3 style="margin: 15px 0; color: #28a745;">¡Producto Creado!</h3>
+                    <p style="font-size: 14px; color: #555; margin: 10px 0;">
+                        El producto ha sido creado exitosamente.
+                    </p>
+                    <p style="font-size: 12px; color: #999; margin: 10px 0;">
+                        Haz clic en Aceptar para continuar
+                    </p>
+                </div>
+            </p:outputPanel>
+            <f:facet name="footer">
+                <p:commandButton value="Aceptar" icon="pi pi-check" action="misProductos.xhtml?faces-redirect=true" styleClass="ui-button-success" ajax="false"/>
+            </f:facet>
+        </p:dialog>
+
+        <!-- Growl para notificaciones -->
+        <p:growl id="growl" showDetail="true" sticky="false" life="3000" widgetVar="growl"/>
+    </h:form>
+</h:body>
+</html>

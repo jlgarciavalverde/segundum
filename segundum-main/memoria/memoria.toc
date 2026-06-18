@@ -1,0 +1,11 @@
+\contentsline {section}{\numberline {1}Compilación y arranque de la aplicación}{2}{section.1}%
+\contentsline {section}{\numberline {2}Manual de Usuario}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Registro de usuario}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Inicio de sesión}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Ventana principal}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Crear producto}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Listado y búsqueda de productos}{5}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Mis productos}{6}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Detalle de producto}{6}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Edición de producto}{7}{subsection.2.8}%
+\contentsline {subsection}{\numberline {2.9}Visualizaciones}{8}{subsection.2.9}%

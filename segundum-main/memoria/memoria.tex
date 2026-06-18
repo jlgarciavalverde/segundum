@@ -1,0 +1,146 @@
+% Memoria / Manual de Usuario - limpio y compilable
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel removed to avoid locale issues on this environment
+\usepackage{graphicx}
+% buscar imágenes en la carpeta memoria/imagenes
+\graphicspath{{imagenes/}}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+
+\title{Memoria / Manual de Usuario}
+\author{José Luis García Valverde (jl.garciavalverde@um.es) \\
+Eric Montalbán Atencia (eric.m.a@um.es)}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Compilación y arranque de la aplicación}
+
+Desde la terminal, sitúese en el directorio raíz del proyecto y ejecute los comandos siguientes para compilar y arrancar la aplicación con Jetty:
+
+\begin{verbatim}
+mvn -f segundummontalbanatencia/pom.xml clean package
+mvn -f segundummontalbanatencia/pom.xml jetty:run
+\end{verbatim}
+
+Esto iniciará un servidor Jetty (por defecto en el puerto 8080). Abra el navegador en:
+
+
+\begin{verbatim}
+http://localhost:8080/login.xhtml
+\end{verbatim}
+
+\section{Manual de Usuario}
+
+A continuación se describen las principales funcionalidades de la aplicación con capturas que ilustran cada paso.
+
+\subsection{Registro de usuario}
+
+Desde la página de login, haga clic en "Registrarse" para acceder al formulario de registro. Rellene sus datos y pulse "Registrar". Si todo es correcto, verá una pantalla de confirmación.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{ir-a-registro.png}
+	\caption{Enlace para ir al registro desde la página de login}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{registro-completo.png}
+	\caption{Registro completado correctamente}
+\end{figure}
+
+\subsection{Inicio de sesión}
+
+Introduzca su correo y contraseña en el formulario de login y pulse "Iniciar sesión". Si las credenciales son válidas, accederá a la ventana principal.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{inicio-sesion.png}
+	\caption{Formulario de inicio de sesión}
+\end{figure}
+
+\subsection{Ventana principal}
+
+Tras iniciar sesión, se muestra la ventana principal con un menú de navegación y una sección con los productos más vistos. En esta vista el usuario puede acceder al detalle de cada producto.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{ventana-principal.png}
+	\caption{Ventana principal con tarjetas de productos}
+\end{figure}
+
+\subsection{Crear producto}
+
+El usuario puede crear un nuevo producto desde la opción "Crear Producto". Rellene título, descripción, precio y opciones de recogida/envío.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{crear-producto.png}
+	\caption{Formulario para crear un producto}
+\end{figure}
+
+Al crear el producto correctamente, la aplicación muestra un mensaje de confirmación.
+La aplicación muestra un mensaje de confirmación indicando que el producto se ha creado correctamente.
+
+\subsection{Listado y búsqueda de productos}
+
+Desde la sección "Buscar Productos" el usuario puede filtrar por texto, categoría y estado para localizar artículos.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{buscar-producto.png}
+	\caption{Búsqueda y filtros de productos}
+\end{figure}
+
+\subsection{Mis productos}
+
+En "Mis Productos" se muestran los productos que pertenecen al usuario autenticado. Desde aquí puede ver, editar o eliminar (según permisos) sus anuncios.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{mis-productos.png}
+	\caption{Listado de los productos del usuario}
+\end{figure}
+
+\subsection{Detalle de producto}
+
+Al abrir el detalle de un producto se muestra su descripción completa, precio, estado, fecha de publicación y datos del vendedor.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{detalle-producto.png}
+	\caption{Vista de detalle de producto}
+\end{figure}
+
+\subsection{Edición de producto}
+
+Si el usuario es el propietario del anuncio podrá editar el producto. Tras guardar los cambios aparecerá una confirmación.
+Tras guardar los cambios la aplicación muestra un mensaje de confirmación de la modificación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{modificar-producto.png}
+    \caption{Formulario de edición de producto}
+\end{figure}
+
+\subsection{Visualizaciones}
+
+La aplicación muestra el número de visualizaciones de cada producto. Al incrementar las visualizaciones se espera que el producto suba en el ranking de "más vistos".
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{aumenta-numero-visual.png}
+	\caption{Incremento en el número de visualizaciones}
+\end{figure}
+
+\end{document}

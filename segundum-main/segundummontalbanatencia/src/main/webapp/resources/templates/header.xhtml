@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<!-- Barra de navegación superior global -->
+<div style="background-color: #667eea; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+    <h:link outcome="home.xhtml" style="color: white; text-decoration: none; font-size: 18px; font-weight: bold; margin: 0;">Segundum</h:link>
+    <div style="display: flex; gap: 25px; align-items: center;">
+        <h:form rendered="#{usuarioBean.usuarioLogueado}">
+            <div style="display: flex; gap: 20px;">
+                <h:link outcome="home.xhtml" style="color: white; text-decoration: none;">Inicio</h:link>
+                <h:link outcome="buscarProductos.xhtml" style="color: white; text-decoration: none;">Buscar Productos</h:link>
+                <h:link outcome="crearProducto.xhtml" style="color: white; text-decoration: none;">Crear Producto</h:link>
+                <h:link outcome="misProductos.xhtml" style="color: white; text-decoration: none;">Mis Productos</h:link>
+                <h:commandLink action="#{usuarioBean.logout}" style="color: white; text-decoration: none;">Cerrar Sesión</h:commandLink>
+            </div>
+        </h:form>
+        <h:form rendered="#{!usuarioBean.usuarioLogueado}">
+            <div style="display: flex; gap: 20px;">
+                <h:link outcome="home.xhtml" style="color: white; text-decoration: none;">Inicio</h:link>
+                <h:link outcome="buscarProductos.xhtml" style="color: white; text-decoration: none;">Buscar Productos</h:link>
+                <h:link outcome="login.xhtml" style="color: white; text-decoration: none;">Iniciar Sesión</h:link>
+                <h:link outcome="registro.xhtml" style="color: white; text-decoration: none;">Registrarse</h:link>
+            </div>
+        </h:form>
+    </div>
+</div>
+</html>

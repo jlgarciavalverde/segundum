@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<f:metadata>
+    <f:event type="preRenderView" listener="#{productoBean.verificarYRedirigirLogin}" />
+</f:metadata>
+<h:head>
+    <title>Mis Productos</title>
+    <h:outputStylesheet library="css" name="app.css" />
+</h:head>
+<h:body>
+    <ui:include src="/resources/templates/header.xhtml" />
+    <h:form id="misForm">
+        <p:panel id="misProductosPanel" header="Mis Productos" style="box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <p:growl id="growl" showDetail="true" life="3000" sticky="false" />
+
+            <div style="background-color: #e3f2fd; border-left: 4px solid #2196F3; padding: 12px; margin-bottom: 15px; border-radius: 4px;">
+                <p style="margin: 0; color: #1976D2;"><strong>Mis Productos</strong></p>
+                <p style="margin: 5px 0 0 0; color: #555; font-size: 14px;">Aquí puedes ver, editar y eliminar todos tus productos publicados. Gestiona tu catálogo fácilmente.</p>
+            </div>
+
+            <p:toolbar>
+                <p:toolbarGroup>
+                    <h:link outcome="crearProducto.xhtml" styleClass="ui-button ui-button-success" value="Crear Producto">
+                        <f:param name="from" value="mis" />
+                    </h:link>
+                </p:toolbarGroup>
+            </p:toolbar>
+
+            <p:dataGrid id="misGrid" value="#{productoBean.misProductos}" var="p" columns="3" style="margin-top:12px;">
+                <p:panel styleClass="product-card" header="#{p.titulo}">
+                    <div>
+                        <div class="meta">Precio: #{p.precio} € • Estado: #{p.estado}</div>
+                        <div class="meta">Publicado: #{p.fechaPublicacionFormateada}</div>
+                        <div class="meta">Categoría: #{p.categoria != null ? p.categoria.nombre : '-'} </div>
+                        <div class="meta">Visualizaciones: #{p.visualizaciones}</div>
+                    </div>
+                    <f:facet name="footer">
+                        <div class="product-actions">
+                            <p:commandButton value="Ver" icon="pi pi-eye" process="@this" update=":detalleForm:detallePanel :misForm:misGrid" action="#{productoBean.abrirDetalle}" oncomplete="PF('dlgDetalle').show();" styleClass="ui-button-text">
+                                <f:setPropertyActionListener target="#{productoBean.detalleIdProducto}" value="#{p.id}" />
+                            </p:commandButton>
+                            <h:link value="Editar" outcome="editarProducto.xhtml">
+                                <f:param name="idProducto" value="#{p.id}" />
+                            </h:link>
+                        </div>
+                    </f:facet>
+                </p:panel>
+            </p:dataGrid>
+
+        </p:panel>
+    </h:form>
+
+    <!-- Dialog para detalle (sobre la misma página) -->
+    <p:dialog widgetVar="dlgDetalle" modal="true" header="Detalle producto" resizable="false" appendToBody="true">
+        <h:form id="detalleForm">
+            <p:panel id="detallePanel">
+                <h:panelGroup rendered="#{not empty productoBean.detalleProducto}">
+                    <h2>#{productoBean.detalleProducto.titulo}</h2>
+                    <h:outputText value="#{productoBean.detalleProducto.descripcion}" />
+                    <br/>
+                    <h:outputText value="Precio: #{productoBean.detalleProducto.precio}" />
+                    <br/>
+                    <h:outputText value="Estado: #{productoBean.detalleProducto.estado}" />
+                    <br/>
+                    <h:outputText value="Fecha publicación: #{productoBean.detalleProducto.fechaPublicacionFormateada}" />
+                    <br/>
+                    <h:outputText value="Categoría: #{productoBean.detalleProducto.categoria != null ? productoBean.detalleProducto.categoria.nombre : 'N/D'}" />
+                    <br/>
+                    <h:outputText value="Envío disponible: #{productoBean.detalleProducto.envioDisponible ? 'Sí' : 'No'}" />
+                    <br/>
+                    <h:panelGroup rendered="#{not empty productoBean.detalleProducto.lugarDeRecogida}">
+                        <h:outputText value="Lugar de recogida: #{productoBean.detalleProducto.lugarDeRecogida.descripcion}" />
+                        <br/>
+                    </h:panelGroup>
+                    <h:outputText value="Vendedor: #{productoBean.detalleProducto.vendedor != null ? productoBean.detalleProducto.vendedor.nombre : 'N/D'}" />
+                    <br/>
+                    <h:outputText value="Visualizaciones: #{productoBean.detalleProducto.visualizaciones}" />
+                    <br/>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty productoBean.detalleProducto}">
+                    <h:outputText value="Producto no encontrado o no tiene permiso para verlo." />
+                </h:panelGroup>
+            </p:panel>
+        </h:form>
+    </p:dialog>
+</h:body>
+</html>

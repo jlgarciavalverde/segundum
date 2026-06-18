@@ -1,0 +1,100 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Ventana Principal</title>
+    <h:outputStylesheet library="css" name="app.css" />
+</h:head>
+
+<h:body style="background-color: #f4f4f9; font-family: Arial, sans-serif;">
+    <ui:include src="/resources/templates/header.xhtml" />
+    
+    <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
+        <h:form id="mainForm">
+            <p:panel header="Bienvenido#{sessionBean.logueado ? ', ' : ''}#{sessionBean.logueado ? usuarioBean.nombre : ''}" style="border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 30px;">
+                
+                <div style="background-color: #f3e5f5; border-left: 4px solid #9C27B0; padding: 12px; margin-bottom: 15px; border-radius: 4px;">
+                    <p style="margin: 0; color: #6a1b9a;"><strong>Página Principal</strong></p>
+                    <p style="margin: 5px 0 0 0; color: #555; font-size: 14px;">Explora los productos más vistos o utiliza el menú superior para buscar, crear o gestionar tus productos.</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <h:outputText value="Selecciona una opción del menú para continuar." style="font-size: 18px; color: #333;"/>
+                </div>
+            </p:panel>
+
+            <p:panel header="Productos más vistos" style="border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);">
+                <p:dataGrid id="masVistosGrid" value="#{productoBean.productosMasVistos}" var="producto" columns="3" style="margin-top: 15px;">
+                <p:panel styleClass="product-card" header="#{producto.titulo}">
+                    <div>
+                        <div class="meta">Precio: #{producto.precio} €</div>
+                        <div class="meta">Publicado: #{producto.fechaPublicacionFormateada}</div>
+                        <div class="meta">Categoría: #{producto.categoria != null ? producto.categoria.nombre : '-'}</div>
+                        <div class="meta">Visualizaciones: #{producto.visualizaciones}</div>
+                    </div>
+                    <f:facet name="footer">
+                        <div class="product-actions">
+                            <p:commandButton value="Ver" icon="pi pi-eye" process="@this" update=":detalleForm:detallePanel :mainForm:masVistosGrid" action="#{productoBean.abrirDetalle}" oncomplete="PF('dlgDetalle').show();" styleClass="ui-button-text">
+                                <f:setPropertyActionListener target="#{productoBean.detalleIdProducto}" value="#{producto.id}" />
+                            </p:commandButton>
+                        </div>
+                    </f:facet>
+                </p:panel>
+            </p:dataGrid>
+        </p:panel>
+    </h:form>
+    </div>
+
+    <!-- Dialog para detalle (sobre la misma página) -->
+    <p:dialog widgetVar="dlgDetalle" modal="true" header="Detalle producto" resizable="false" appendToBody="true">
+        <h:form id="detalleForm">
+            <p:panel id="detallePanel">
+                <h:panelGroup rendered="#{not empty productoBean.detalleProducto}">
+                    <h2>#{productoBean.detalleProducto.titulo}</h2>
+                    <h:outputText value="#{productoBean.detalleProducto.descripcion}" />
+                    <br/>
+                    <h:outputText value="Precio: #{productoBean.detalleProducto.precio}" />
+                    <br/>
+                    <h:outputText value="Estado: #{productoBean.detalleProducto.estado}" />
+                    <br/>
+                    <h:outputText value="Fecha publicación: #{productoBean.detalleProducto.fechaPublicacionFormateada}" />
+                    <br/>
+                    <h:outputText value="Categoría: #{productoBean.detalleProducto.categoria != null ? productoBean.detalleProducto.categoria.nombre : 'N/D'}" />
+                    <br/>
+                    <h:outputText value="Envío disponible: #{productoBean.detalleProducto.envioDisponible ? 'Sí' : 'No'}" />
+                    <br/>
+                    <h:panelGroup rendered="#{not empty productoBean.detalleProducto.lugarDeRecogida}">
+                        <h:outputText value="Lugar de recogida: #{productoBean.detalleProducto.lugarDeRecogida.descripcion}" />
+                        <br/>
+                    </h:panelGroup>
+                    <h:outputText value="Vendedor: #{productoBean.detalleProducto.vendedor != null ? productoBean.detalleProducto.vendedor.nombre : 'N/D'}" />
+                    <br/>
+                    <h:outputText value="Visualizaciones: #{productoBean.detalleProducto.visualizaciones}" />
+                    <br/>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty productoBean.detalleProducto}">
+                    <h:outputText value="Producto no encontrado o no tiene permiso para verlo." />
+                </h:panelGroup>
+            </p:panel>
+        </h:form>
+    </p:dialog>
+    
+    <!-- Dialog para informar que se requiere login -->
+    <p:dialog id="dlgLoginForm" widgetVar="dlgRequiereLogin" modal="true" closable="false" header="Autenticación Requerida" resizable="false" appendToBody="true">
+        <h:form>
+            <div style="text-align: center; padding: 20px;">
+                <i class="pi pi-lock" style="font-size: 3rem; color: #FF6B6B; margin-bottom: 10px;"></i>
+                <p style="font-size: 16px; margin: 15px 0;">Debes iniciar sesión para acceder a esta funcionalidad.</p>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p:commandButton value="Ir a Iniciar Sesión" icon="pi pi-sign-in" styleClass="ui-button-success" onclick="window.location.href='#{request.contextPath}/login.xhtml';" />
+                <p:commandButton value="Cancelar" icon="pi pi-times" styleClass="ui-button-secondary" onclick="PF('dlgRequiereLogin').hide();" />
+            </div>
+        </h:form>
+    </p:dialog>
+</h:body>
+
+</html>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categorias>
+    <categoria id="cat-raiz">
+        <nombre>Categoría Raíz</nombre>
+        <descripcion>Categoría superior de ejemplo</descripcion>
+        <ruta>/cat-raiz</ruta>
+        <categoria id="cat-hija">
+            <nombre>Subcategoría</nombre>
+            <descripcion>Subcategoría de ejemplo</descripcion>
+            <ruta>/cat-raiz/cat-hija</ruta>
+        </categoria>
+    </categoria>
+</categorias>
+
