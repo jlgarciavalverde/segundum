@@ -19,6 +19,23 @@ Backend de una plataforma de compraventa de segunda mano entre usuarios. Impleme
 - **Mensajería asíncrona** con RabbitMQ: publica `bus.usuarios.creado` y consume `bus.compraventas.creada`
 - **Arquitectura hexagonal**: puertos de entrada/salida claramente separados de la implementación
 
+## Arquitectura
+
+```mermaid
+graph TB
+    REST[adaptadores/entrada<br/>REST JAX-RS + filtro JWT] --> Puertos[puertos<br/>interfaces entrada/salida]
+    RabbitIn[adaptadores/entrada/rabbitmq<br/>Consumidor] --> Puertos
+    Puertos --> Servicios[servicios<br/>lógica de negocio]
+    Servicios --> Repo[repositorios<br/>JPA]
+    Repo --> DB[(MySQL)]
+    Servicios --> RabbitOut[adaptadores/salida/rabbitmq<br/>Publicador]
+```
+
+Arquitectura hexagonal: la lógica de negocio en `servicios/` solo conoce los `puertos/`
+(interfaces), nunca los adaptadores concretos. Eso permite que tanto el REST (JAX-RS) como el
+consumidor de RabbitMQ entren por el mismo puerto de entrada, y que la persistencia (JPA/MySQL) o
+la publicación de eventos (RabbitMQ) se puedan sustituir sin tocar la lógica de negocio.
+
 ## Estructura del proyecto
 
 ```
@@ -91,3 +108,7 @@ mvn test  # Requiere Docker (Testcontainers: RabbitMQ + H2)
 Proyecto académico — **Universidad de Murcia**.
 
 - José Luis García Valverde
+
+## Licencia
+
+MIT — ver [`LICENSE`](./LICENSE).
